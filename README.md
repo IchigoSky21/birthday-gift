@@ -4,7 +4,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-Animations-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-An interactive birthday card experience built as a single-page static web application. Enter a recipient's name and age, then reveal a personalized animated card with a randomized visual theme, background music, sound effects, confetti, and a downloadable PNG version.
+An interactive birthday card experience built as a single-page static web application. Enter a recipient's name and age, then reveal a personalized animated card with a randomized soft/organic visual theme, royalty-free background music, sound effects, confetti, and a downloadable PNG version.
 
 ## 🌐 Live Demo
 
@@ -13,15 +13,15 @@ An interactive birthday card experience built as a single-page static web applic
 ## ✨ Features
 
 - **Personalized greeting** — Generates the birthday card from the recipient's name and age.
-- **Five randomized themes** — Teal & Gold, Purple Dream, Midnight Rose, Forest Glow, and Sunset Blaze.
-- **Interactive door sequence** — Unlock the card through an animated door-and-key interaction.
-- **Age-based badge** — Displays the recipient's age as a medal-style badge.
-- **Dynamic celebration effects** — Confetti and floating birthday-themed emojis are generated during the experience.
+- **Five randomized soft/organic themes** — Honey Mint, Lavender Bloom, Blush Petal, Sage Garden, and Peach Sunset.
+- **Interactive door sequence** — Unlock the card through an animated door-and-key interaction, styled with soft rounded "blob" shapes.
+- **Age-based badge** — Displays the recipient's age as an organic medal-style badge with a gentle wobble animation.
+- **Dynamic celebration effects** — Rounded confetti and floating key emojis are generated during the experience.
 - **Birthday message** — Includes a personalized greeting and Korean birthday phrase (`생일 축하해!`).
-- **Background music player** — Randomly selects one bundled track and provides play/pause, progress, and seeking controls.
+- **Background music player** — Randomly selects one bundled royalty-free track and provides play/pause, progress, and seeking controls.
 - **Web Audio UI sounds** — Generates short interaction sounds with the Web Audio API instead of additional sound-effect files.
-- **Save as PNG** — Uses `html2canvas` to capture the generated card as an image.
-- **Responsive interface** — Designed for both desktop and mobile screens.
+- **Save as PNG** — Uses `html2canvas` to capture the generated card as a square image.
+- **Responsive interface** — Tested at 360px (mobile) through 1440px (desktop) with no layout overflow.
 - **Keyboard-friendly controls** — Interactive controls include keyboard handling and ARIA labels in the interface.
 
 ## 🎬 User Flow
@@ -44,36 +44,37 @@ Play music or save the card as PNG
 
 ## 🎨 Visual Themes
 
-The application currently contains five themes. Each theme changes the accent, background, metallic badge, and door colors:
+The application currently contains five soft, pastel-toned themes. Each theme changes the accent, background, medal, and door colors:
 
 | Theme | Style |
 |---|---|
-| **Teal & Gold** | Teal background with warm gold accents |
-| **Purple Dream** | Purple gradient with bright pink/violet accents |
-| **Midnight Rose** | Dark blue palette with rose highlights |
-| **Forest Glow** | Deep green palette with lime/cyan accents |
-| **Sunset Blaze** | Indigo background with orange/coral accents |
+| **Honey Mint** | Cream background, warm honey accent, soft mint door |
+| **Lavender Bloom** | Soft lavender background with purple/pink accents |
+| **Blush Petal** | Soft pink background with rose/peach accents |
+| **Sage Garden** | Soft sage-green background with lime/cyan accents |
+| **Peach Sunset** | Soft peach background with orange/rose accents |
 
 A theme is selected randomly when the card is created.
 
 ## 🎵 Background Music
 
-The current playlist contains four bundled audio files:
+The playlist uses royalty-free tracks (Pixabay Music license — free for commercial/public use, no attribution required). Current playlist defined in `index.html`:
 
-| Track | Artist | Starting Position |
-|---|---|---:|
-| Monokrom | Tulus | 0:30 |
-| Just The Way You Are | Bruno Mars | 0:15 |
-| OMG | NewJeans | 0:40 |
-| APT | ROSÉ & Bruno Mars | 0:00 |
+| Track | Artist | File |
+|---|---|---|
+| Happy Birthday I | Sub Clair | `birthday-1.mp3` |
+| Happy Birthday II | Sub Clair | `birthday-2.mp3` |
+| Birthday | Sub Clair | `birthday-3.mp3` |
+| Birthday | Atlas Audio | `birthday-4.mp3` |
+| Happy Birthday | Andriih | `birthday-5.mp3` |
 
-The application randomly selects a track when a new card is generated. Music playback starts from the configured position after the interactive door is opened, subject to browser autoplay policies.
+The application randomly selects a track when a new card is generated. Music playback starts from the beginning (`startAt: 0`) after the interactive door is opened, subject to browser autoplay policies.
 
-> **Important:** The repository contains copies of commercially released music tracks. If you redistribute, deploy, or modify this project publicly, make sure you have the necessary rights or permissions for any bundled audio assets. The repository currently does not include a separate `LICENSE` file for the project or the audio files.
+> ⚠️ **Known issue:** `birthday-4.mp3` is referenced in the `PLAYLIST` array but is not currently present in this repository. When it is randomly selected (~1 in 5 card generations), the music fails to play silently (no audio, no visible error). Upload `birthday-4.mp3` to the repository root to fix this — see the attached files from the assistant.
 
 ## 🖼️ Saving the Card
 
-After the birthday message is revealed, the **Save as Image** action captures the card using `html2canvas` and generates a PNG file named using the recipient's name.
+After the birthday message is revealed, the **Save as photo** action captures the card using `html2canvas` and generates a square (1080×1080) PNG file named using the recipient's name.
 
 Because `html2canvas` is loaded from jsDelivr, an internet connection may be required for the image-export feature if the library has not already been cached by the browser.
 
@@ -82,7 +83,7 @@ Because `html2canvas` is loaded from jsDelivr, an internet connection may be req
 | Technology | Purpose |
 |---|---|
 | HTML5 | Application structure and semantic markup |
-| CSS3 | Layout, responsive styling, themes, glassmorphism, and animations |
+| CSS3 | Layout, responsive styling, organic/soft themes, glassmorphism, and animations |
 | Vanilla JavaScript | Application logic, personalization, randomization, audio controls, and interactions |
 | Web Audio API | Short UI sound effects |
 | html2canvas 1.4.1 | Client-side PNG capture |
@@ -95,11 +96,12 @@ There is **no package manager or build step**. The application is designed to ru
 ```text
 birthday-gift/
 ├── index.html          # Complete application: HTML, CSS, and JavaScript
-├── monokrom.mp3        # Bundled background track
-├── jtwya.mp3           # Bundled background track
-├── omg.mp3             # Bundled background track
-├── apt.mp3             # Bundled background track
-└── README.md           # Project documentation
+├── birthday-1.mp3       # Bundled royalty-free track (Sub Clair)
+├── birthday-2.mp3       # Bundled royalty-free track (Sub Clair)
+├── birthday-3.mp3       # Bundled royalty-free track (Sub Clair)
+├── birthday-4.mp3       # Bundled royalty-free track (Atlas Audio) — currently missing, see Known issue
+├── birthday-5.mp3       # Bundled royalty-free track (Andriih)
+└── README.md            # Project documentation
 ```
 
 ## 🚀 Running Locally
@@ -129,27 +131,25 @@ The playlist is defined directly in `index.html`:
 
 ```javascript
 const PLAYLIST = [
-  { file: 'monokrom.mp3', title: 'Monokrom', artist: 'Tulus', startAt: 30 },
-  { file: 'your-song.mp3', title: 'Your Song', artist: 'Artist Name', startAt: 0 }
+  { file: 'birthday-1.mp3', title: 'Happy Birthday I', artist: 'Sub Clair', startAt: 0 },
+  { file: 'your-song.mp3',  title: 'Your Song',        artist: 'Artist Name', startAt: 0 }
 ];
 ```
 
-Place the corresponding audio file next to `index.html`, then add it to the `PLAYLIST` array.
-
-For public redistribution, prefer music that you have permission to use or that is available under an appropriate license.
+Place the corresponding audio file next to `index.html`, then add it to the `PLAYLIST` array. Prefer music licensed for public/commercial redistribution (e.g. Pixabay Music, YouTube Audio Library) since this project is public.
 
 ## ♿ Accessibility & Compatibility
 
-The interface includes keyboard interactions for key and music controls, ARIA labels for relevant interactive elements, and responsive layouts for smaller screens.
+The interface includes keyboard interactions for key and music controls, ARIA labels for relevant interactive elements, and responsive layouts for smaller screens — verified with no horizontal overflow from 360px to 1440px wide.
 
 The project targets modern desktop and mobile browsers with support for standard HTML5, CSS3, JavaScript, Web Audio API, and client-side canvas rendering.
 
 ## 📌 Current Limitations
 
 - The application is intentionally a static, client-side experience; there is no backend, database, or user account system.
+- `birthday-4.mp3` is missing from the repository (see Known issue above) — one of five random song picks currently fails silently.
 - Background music depends on the bundled audio assets and browser media policies.
 - The PNG export depends on the `html2canvas` CDN resource being available.
-- The project currently bundles copyrighted commercial music tracks; redistribution rights should be verified before public reuse.
 - The generated birthday message is fixed in the application logic apart from the recipient's name and age.
 - The project does not currently include an open-source license file.
 
@@ -172,7 +172,7 @@ When contributing, please keep the project lightweight and preserve its static, 
 
 ## 📄 License
 
-No `LICENSE` file is currently included in this repository. Until a license is explicitly added, do not assume that the source code or bundled media is freely licensed for redistribution.
+No `LICENSE` file is currently included in this repository for the source code. Bundled audio tracks are sourced under the Pixabay Content License (free for commercial/public use, no attribution required) — see [Pixabay's license terms](https://pixabay.com/service/license-summary/) for details.
 
 ---
 
