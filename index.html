@@ -597,7 +597,7 @@ const MESSAGES = [
     short: 'Wishing you so much love, laughter, and good fortune on your special day.'
   },
   { // 2 — ceria & playful
-    greeting: 'Selamat ulang tahun, {name}! 🥳',
+    greeting: 'HAPPY BIRTHDAY! 🥳',
     body1: 'Another lap around the sun, and you make it look good! Today is all yours: eat the cake, take the photos, and let people spoil you a little. You have more than earned it.',
     body2: '{age} looks great on you. May this year bring more laughter than worries, more spontaneous plans than quiet weekends, and plenty of reasons to say "best day ever."',
     closing: 'Go make this year one worth celebrating!',
@@ -926,7 +926,7 @@ downloadBtn.addEventListener('click', async () => {
     clearTimeout(downloadBtn._feedbackTimer);
     downloadBtn._feedbackTimer = setTimeout(() => downloadFeedback.classList.remove('show'), 3000);
   } catch (err) {
-    downloadFeedback.textContent = 'Gagal membuat gambar. Coba lagi ya.';
+    downloadFeedback.textContent = 'Failed. Try Again.';
     downloadFeedback.classList.add('show');
   } finally {
     downloadBtn.disabled = false;
