@@ -44,31 +44,28 @@
     align-items: center;
     justify-content: center;
     background: linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
-    background-attachment: fixed;
     padding: 20px 0;
     overflow: hidden;
   }
   .blob {
     position: fixed;
-    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
-    filter: blur(70px);
+    border-radius: 50%;
     pointer-events: none;
-    opacity: 0.55;
+    will-change: transform;
     animation: blobFloat ease-in-out infinite alternate;
   }
-  .blob-1 { width: 480px; height: 480px; top: -140px; left: -120px; background: var(--accent); animation-duration: 22s; }
-  .blob-2 { width: 420px; height: 420px; bottom: -160px; right: -100px; background: var(--accent2); animation-duration: 26s; animation-delay: -4s; }
-  .blob-3 { width: 380px; height: 380px; top: 40%; left: 60%; background: var(--door-bot); animation-duration: 30s; animation-delay: -10s; opacity: 0.4; }
+  .blob-1 { width: 620px; height: 620px; top: -220px; left: -200px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 68%); animation-duration: 22s; }
+  .blob-2 { width: 560px; height: 560px; bottom: -240px; right: -180px; background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 55%, transparent) 0%, transparent 68%); animation-duration: 26s; animation-delay: -4s; }
+  .blob-3 { width: 500px; height: 500px; top: 40%; left: 60%; background: radial-gradient(circle, color-mix(in srgb, var(--door-bot) 60%, transparent) 0%, transparent 68%); animation-duration: 30s; animation-delay: -10s; }
   @keyframes blobFloat {
-    0%   { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
-    50%  { transform: translate(30px, -24px) scale(1.08) rotate(8deg); border-radius: 58% 42% 37% 63% / 55% 59% 41% 45%; }
-    100% { transform: translate(-20px, 18px) scale(0.96) rotate(-6deg); border-radius: 48% 52% 55% 45% / 46% 52% 48% 54%; }
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(30px, -24px, 0) scale(1.08); }
   }
   .drift-key {
     position: fixed;
     font-size: 20px;
     opacity: 0.25;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+    will-change: transform;
     animation: drift linear infinite;
     pointer-events: none;
   }
@@ -92,9 +89,7 @@
   #scene-input.hidden { opacity: 0; transform: scale(0.9); pointer-events: none; position: absolute; }
   .input-card {
     position: relative;
-    background: rgba(255,253,248,0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(255,253,248,0.88);
     border: 1px solid rgba(43,33,48,0.06);
     border-radius: 36px 32px 40px 28px;
     padding: 40px 32px 36px;
@@ -156,11 +151,11 @@
     cursor: pointer;
     width: 100%;
     margin-top: 8px;
-    box-shadow: 0 10px 24px rgba(255,182,39,0.35), 0 2px 6px rgba(43,33,48,0.08);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 38%, transparent), 0 2px 6px rgba(43,33,48,0.08);
+    transition: transform 0.18s ease;
   }
-  .create-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(255,182,39,0.4), 0 4px 10px rgba(43,33,48,0.1); }
-  .create-btn:active { transform: translateY(0); box-shadow: 0 6px 14px rgba(255,182,39,0.3); }
+  @media (hover: hover) { .create-btn:hover { transform: translateY(-3px); } }
+  .create-btn:active { transform: translateY(0); }
   .theme-preview { display: flex; gap: 6px; justify-content: center; margin-top: 18px; }
   .theme-dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.5; transition: opacity 0.3s, transform 0.3s; }
   .theme-dot.active { opacity: 1; transform: scale(1.4); }
@@ -267,14 +262,15 @@
   .medal {
     position: relative; width: 168px; height: 168px; margin: 0 auto 8px;
     border-radius: 48% 52% 54% 46% / 52% 48% 52% 48%;
+    will-change: transform;
     background: radial-gradient(circle at 35% 30%, var(--metal-light), var(--metal) 65%, #B9822F 100%);
     box-shadow: 0 16px 30px rgba(43,33,48,0.22), inset 0 0 0 6px rgba(255,255,255,0.3);
     display: flex; align-items: center; justify-content: center;
     animation: medalWobble 7s ease-in-out infinite;
   }
   @keyframes medalWobble {
-    0%, 100% { border-radius: 48% 52% 54% 46% / 52% 48% 52% 48%; }
-    50%      { border-radius: 52% 48% 46% 54% / 48% 52% 48% 52%; }
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50%      { transform: rotate(2deg) scale(1.025); }
   }
   .medal-inner { width: 128px; height: 128px; border-radius: 50%; background: var(--accent2); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 4px 10px rgba(0,0,0,0.2); }
   .medal-num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 3rem; color: #fff; }
@@ -285,8 +281,8 @@
   .flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 320px; margin: 84px auto 26px; position: relative; min-height: 16px; }
   .flag { width: 14px; height: 14px; background: rgba(43,33,48,0.18); border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); transition: background 0.35s ease, transform 0.35s ease; }
   .flag.lit { transform: rotate(-45deg) translateY(2px) scale(1.1); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
-  .pull-btn { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--ink); background: var(--accent); border: none; padding: 13px 26px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 22px rgba(255,182,39,0.3), 0 2px 6px rgba(43,33,48,0.08); transition: transform 0.18s ease, box-shadow 0.18s ease; margin-top: 20px; }
-  .pull-btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .pull-btn { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--ink); background: var(--accent); border: none; padding: 13px 26px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 32%, transparent), 0 2px 6px rgba(43,33,48,0.08); transition: transform 0.18s ease; margin-top: 20px; }
+  @media (hover: hover) { .pull-btn:hover:not(:disabled) { transform: translateY(-2px); } }
   .pull-btn:active { transform: translateY(0); }
   .pull-btn:disabled { opacity: 0.85; background: rgba(43,33,48,0.1); color: var(--ink); box-shadow: none; cursor: default; }
   /* ========== NOTE ========== */
@@ -300,14 +296,10 @@
     max-height: 0; opacity: 0; overflow: hidden;
     transition: max-height 1s ease, opacity 0.8s ease, transform 0.8s ease, box-shadow 0.8s ease;
   }
-  .note.revealed { max-height: 1000px; opacity: 1; margin-bottom: 40px; animation: noteFloat 5s ease-in-out infinite, noteGlow 4s ease-in-out infinite; }
+  .note.revealed { max-height: 1000px; opacity: 1; margin-bottom: 40px; animation: noteFloat 5s ease-in-out infinite; will-change: transform; }
   @keyframes noteFloat {
     0%, 100% { transform: rotate(-1deg) translateY(0); }
     50%      { transform: rotate(-0.4deg) translateY(-6px); }
-  }
-  @keyframes noteGlow {
-    0%, 100% { box-shadow: 0 20px 40px rgba(43,33,48,0.16), 0 0 0 0 rgba(255,182,39,0); }
-    50%      { box-shadow: 0 24px 46px rgba(43,33,48,0.14), 0 0 20px 2px rgba(255,182,39,0.18); }
   }
   .tape { position: absolute; top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 90px; height: 30px; border-radius: 4px; background: rgba(255,182,39,0.5); border: 1px solid rgba(255,182,39,0.6); }
   .note p { margin: 0 0 12px; line-height: 1.6; font-size: 1rem; }
@@ -315,8 +307,7 @@
   /* ========== MINI MUSIC PLAYER ========== */
   .mini-player {
     display: flex; align-items: center; gap: 14px;
-    background: rgba(255,253,248,0.7);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(255,253,248,0.9);
     border: 1px solid rgba(43,33,48,0.06);
     border-radius: 20px;
     padding: 10px 16px 10px 10px;
@@ -363,6 +354,10 @@
   .eq-bar:nth-child(4) { height: 8px; animation-delay: 0.1s; }
   .eq-bars.paused .eq-bar { animation-play-state: paused; }
   @keyframes eqBounce { 0% { height: 3px; } 100% { height: 14px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .drift-key, .medal, .note.revealed, .key { animation: none !important; }
+    .vinyl { animation-duration: 6s; }
+  }
   .confetti-piece { position: fixed; top: -20px; z-index: 10; pointer-events: none; border-radius: 3px; animation: confettiFall linear forwards; }
   @keyframes confettiFall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
   /* ========== ACTION BUTTON (download) ========== */
@@ -380,11 +375,11 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 10px 22px rgba(255,138,101,0.3), 0 2px 6px rgba(43,33,48,0.08);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--accent2) 32%, transparent), 0 2px 6px rgba(43,33,48,0.08);
+    transition: transform 0.18s ease;
   }
   .action-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .action-btn:hover:not(:disabled) { transform: translateY(-2px); }
+  @media (hover: hover) { .action-btn:hover:not(:disabled) { transform: translateY(-2px); } }
   .action-btn:active { transform: translateY(0); }
   .action-btn:disabled { opacity: 0.7; cursor: default; transform: none; box-shadow: none; }
   .action-feedback {
@@ -506,7 +501,7 @@
           <p id="txtGreeting"></p>
           <p id="txtBody1"></p>
           <p id="txtBody2"></p>
-          <p>I hope every day is filled with amazing things for you!</p>
+          <p id="txtClosing"></p>
           <p class="signoff" id="txtSignoff"></p>
         </div>
         <div class="mini-player" id="miniPlayer">
@@ -588,6 +583,37 @@ const PLAYLIST = [
   { file: 'birthday-4.mp3', title: 'Birthday',          artist: 'Atlas Audio',startAt: 0 },
   { file: 'birthday-5.mp3', title: 'Happy Birthday',    artist: 'Andriih',    startAt: 0 }
 ];
+// ============================================
+// MESSAGES — 3 variasi ucapan, dipilih acak tiap kartu dibuat
+// Placeholder: {name} = nama penerima, {age} = umur
+// ============================================
+const MESSAGES = [
+  { // 1 — hangat & doa
+    greeting: '{name}, 생일 축하해! 🎉',
+    body1: 'Wishing you abundant health, endless opportunities, and may your plans and dreams unfold smoothly. May your heart and mind always be at peace and full of gratitude, no matter what happens.',
+    body2: 'Turning {age} is a beautiful milestone — may you embrace it with confidence, surrounded by people who love you, and always remain the warm, wonderful person we know.',
+    closing: 'I hope every day is filled with amazing things for you!',
+    signoff: 'Happy birthday, {name}! 🎂💛',
+    short: 'Wishing you so much love, laughter, and good fortune on your special day.'
+  },
+  { // 2 — ceria & playful
+    greeting: 'Selamat ulang tahun, {name}! 🥳',
+    body1: 'Another lap around the sun, and you make it look good! Today is all yours: eat the cake, take the photos, and let people spoil you a little. You have more than earned it.',
+    body2: '{age} looks great on you. May this year bring more laughter than worries, more spontaneous plans than quiet weekends, and plenty of reasons to say "best day ever."',
+    closing: 'Go make this year one worth celebrating!',
+    signoff: 'Cheers to you, {name}! 🍰✨',
+    short: 'Another year, another reason to celebrate you. Make it a big one!'
+  },
+  { // 3 — tulus & reflektif
+    greeting: 'Happy birthday, {name}! ✨',
+    body1: 'Thank you for being the kind of person who makes the people around you feel a little lighter. Today is a good day to pause and see how far you have come.',
+    body2: 'At {age}, may you keep growing at your own pace, keep the dreams that matter, and be as gentle with yourself as you are with everyone else. Good things are on their way to you.',
+    closing: 'May this year hold more good days than you can count.',
+    signoff: 'With warmest wishes, {name} 🌷',
+    short: 'May this new year of your life be gentle, bright, and full of good things.'
+  }
+];
+const fillMsg = (t, name, age) => t.replace(/\{name\}/g, () => name).replace(/\{age\}/g, () => age);
 let currentTheme = null;
 let chosenSong = null;
 let userName = '';
@@ -772,13 +798,18 @@ function applyCard(name, age) {
   // Fill dynamic text
   document.title = userName + ' — Birthday Card 🎂';
   document.getElementById('txtEyebrow').textContent = 'HAPPY ' + getOrdinalSuffix(userAge).toUpperCase() + ' BIRTHDAY';
-  document.getElementById('txtHeadline').innerHTML = userName + ' has the<br/><em>key</em> now 🔑';
+  const hl = document.getElementById('txtHeadline');
+  hl.textContent = '';
+  const em = document.createElement('em'); em.textContent = 'key';
+  hl.append(userName + ' has the', document.createElement('br'), em, ' now 🔑');
   document.getElementById('txtBadgeTitle').textContent = 'For ' + userName + ' 💛';
   document.getElementById('txtMedalNum').textContent = userAge;
-  document.getElementById('txtGreeting').textContent = userName + ', 생일 축하해! 🎉';
-  document.getElementById('txtBody1').textContent = 'Wishing you abundant health, endless opportunities, and may your plans and dreams unfold smoothly. May your heart and mind always be at peace and full of gratitude, no matter what happens.';
-  document.getElementById('txtBody2').textContent = 'Turning ' + userAge + ' is a beautiful milestone may you embrace it with confidence, surrounded by people who love you, and always remain the warm, wonderful person we know.';
-  document.getElementById('txtSignoff').textContent = 'Happy birthday, ' + userName + '! 🎂💛';
+  const msg = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
+  document.getElementById('txtGreeting').textContent = fillMsg(msg.greeting, userName, userAge);
+  document.getElementById('txtBody1').textContent = fillMsg(msg.body1, userName, userAge);
+  document.getElementById('txtBody2').textContent = fillMsg(msg.body2, userName, userAge);
+  document.getElementById('txtClosing').textContent = fillMsg(msg.closing, userName, userAge);
+  document.getElementById('txtSignoff').textContent = fillMsg(msg.signoff, userName, userAge);
   // Generate flags
   const flagsContainer = document.getElementById('flags');
   flagsContainer.innerHTML = '';
@@ -794,8 +825,8 @@ function applyCard(name, age) {
   document.getElementById('exportEyebrow').textContent = 'HAPPY ' + getOrdinalSuffix(userAge).toUpperCase() + ' BIRTHDAY';
   document.getElementById('exportTitle').textContent = 'For ' + userName + ' 💛';
   document.getElementById('exportMedalNum').textContent = userAge;
-  document.getElementById('exportMessage').textContent = 'Wishing you so much love, laughter, and good fortune on your special day.';
-  document.getElementById('exportSignoff').textContent = 'Happy birthday, ' + userName + '! 🎂💛';
+  document.getElementById('exportMessage').textContent = fillMsg(msg.short, userName, userAge);
+  document.getElementById('exportSignoff').textContent = fillMsg(msg.signoff, userName, userAge);
   const exportFlagsContainer = document.getElementById('exportFlags');
   exportFlagsContainer.innerHTML = '';
   const exportFlagCount = Math.min(userAge, 30);

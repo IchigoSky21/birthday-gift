@@ -17,7 +17,7 @@ An interactive birthday card experience built as a single-page static web applic
 - **Interactive door sequence** — Unlock the card through an animated door-and-key interaction, styled with soft rounded "blob" shapes.
 - **Age-based badge** — Displays the recipient's age as an organic medal-style badge with a gentle wobble animation.
 - **Dynamic celebration effects** — Rounded confetti and floating key emojis are generated during the experience.
-- **Birthday message** — Includes a personalized greeting and Korean birthday phrase (`생일 축하해!`).
+- **Three message variations** — One of three greeting styles (warm & heartfelt, cheerful & playful, sincere & reflective) is picked at random for each card, in both the on-screen note and the downloaded image.
 - **Background music player** — Randomly selects one bundled royalty-free track and provides play/pause, progress, and seeking controls.
 - **Web Audio UI sounds** — Generates short interaction sounds with the Web Audio API instead of additional sound-effect files.
 - **Save as PNG** — Uses `html2canvas` to capture the generated card as a square image.
@@ -138,6 +138,19 @@ const PLAYLIST = [
 
 Place the corresponding audio file next to `index.html`, then add it to the `PLAYLIST` array. Prefer music licensed for public/commercial redistribution (e.g. Pixabay Music, YouTube Audio Library) since this project is public.
 
+## 💌 Editing the Messages
+
+The three variations live in the `MESSAGES` array in `index.html`. Use `{name}` and `{age}` as placeholders:
+
+```javascript
+const MESSAGES = [
+  { greeting: '{name}, 생일 축하해! 🎉', body1: '...', body2: 'Turning {age} is ...',
+    closing: '...', signoff: 'Happy birthday, {name}! 🎂💛', short: '...' }
+];
+```
+
+`short` is the condensed line used in the downloadable PNG. Add or remove entries freely; a random one is chosen per card.
+
 ## ♿ Accessibility & Compatibility
 
 The interface includes keyboard interactions for key and music controls, ARIA labels for relevant interactive elements, and responsive layouts for smaller screens — verified with no horizontal overflow from 360px to 1440px wide.
@@ -150,7 +163,7 @@ The project targets modern desktop and mobile browsers with support for standard
 - `birthday-4.mp3` is missing from the repository (see Known issue above) — one of five random song picks currently fails silently.
 - Background music depends on the bundled audio assets and browser media policies.
 - The PNG export depends on the `html2canvas` CDN resource being available.
-- The generated birthday message is fixed in the application logic apart from the recipient's name and age.
+- Birthday messages come from a fixed set of three templates (`MESSAGES` in `index.html`); only the recipient's name and age are customizable.
 - The project does not currently include an open-source license file.
 
 ## 🤝 Contributing
