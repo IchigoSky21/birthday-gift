@@ -11,6 +11,8 @@
   :root {
     --accent: #FFB627;
     --accent2: #FF8A65;
+    --accent2-text: #B8482B;
+    --accent2-large: #E0603F;
     --bg: #FFF8EC;
     --bg-deep: #FDE6BF;
     --cream: #FFFDF8;
@@ -178,7 +180,7 @@
     font-weight: 600;
     font-size: 0.95rem;
     letter-spacing: 0.14em;
-    color: var(--accent2);
+    color: var(--accent2-text);
     margin: 0 0 6px;
     text-align: center;
   }
@@ -191,7 +193,7 @@
     color: var(--ink);
     text-align: center;
   }
-  .headline em { font-style: normal; color: var(--accent2); }
+  .headline em { font-style: normal; color: var(--accent2-large); }
   .door-frame { position: relative; width: 260px; height: 300px; margin: 0 auto; }
   .door-panel {
     position: absolute;
@@ -257,7 +259,7 @@
   #scene-badge.visible { display: flex; animation: fadeIn 0.7s ease forwards; }
   @keyframes fadeIn { to { opacity: 1; } }
   .badge-col { text-align: center; max-width: 460px; width: 100%; display: flex; flex-direction: column; align-items: center; }
-  .badge-eyebrow { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: 0.12em; color: var(--accent2); font-size: 0.85rem; margin: 0 0 4px; text-align: center; }
+  .badge-eyebrow { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: 0.12em; color: var(--accent2-text); font-size: 0.85rem; margin: 0 0 4px; text-align: center; }
   .badge-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 4.6vw, 2.1rem); margin: 0 0 22px; color: var(--ink); text-align: center; }
   .medal {
     position: relative; width: 168px; height: 168px; margin: 0 auto 8px;
@@ -281,29 +283,93 @@
   .flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 320px; margin: 84px auto 26px; position: relative; min-height: 16px; }
   .flag { width: 14px; height: 14px; background: rgba(43,33,48,0.18); border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); transition: background 0.35s ease, transform 0.35s ease; }
   .flag.lit { transform: rotate(-45deg) translateY(2px) scale(1.1); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
-  .pull-btn { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--ink); background: var(--accent); border: none; padding: 13px 26px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 32%, transparent), 0 2px 6px rgba(43,33,48,0.08); transition: transform 0.18s ease; margin-top: 20px; }
-  @media (hover: hover) { .pull-btn:hover:not(:disabled) { transform: translateY(-2px); } }
-  .pull-btn:active { transform: translateY(0); }
-  .pull-btn:disabled { opacity: 0.85; background: rgba(43,33,48,0.1); color: var(--ink); box-shadow: none; cursor: default; }
-  /* ========== NOTE ========== */
-  .note {
-    position: relative; background: var(--cream); color: var(--ink);
-    text-align: left; padding: 30px 26px 24px; margin: 30px auto 0;
-    max-width: 420px; width: 100%;
-    border-radius: 20px;
-    transform: rotate(-1deg);
-    box-shadow: 0 20px 40px rgba(43,33,48,0.16);
-    max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height 1s ease, opacity 0.8s ease, transform 0.8s ease, box-shadow 0.8s ease;
+  /* ========== ENVELOPE + NOTE (one continuous sequence) ========== */
+  .env-stage {
+    position: relative; isolation: isolate;
+    width: 100%; max-width: 420px; min-height: 196px;
+    margin: 56px auto 40px;
   }
-  .note.revealed { max-height: 1000px; opacity: 1; margin-bottom: 40px; animation: noteFloat 5s ease-in-out infinite; will-change: transform; }
+  .env-stage.open { transition: min-height 1.1s cubic-bezier(.2,.8,.2,1); }
+  .env-btn {
+    position: absolute; top: 0; left: 50%; margin-left: -120px; width: 240px; height: 150px; z-index: 6;
+    padding: 0; border: none; background: none; cursor: pointer; border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .env-btn:disabled { cursor: default; }
+  .env-part {
+    position: absolute; top: 0; left: 50%; margin-left: -120px; width: 240px; height: 150px;
+    animation: envBob 2.6s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes envBob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-6px) rotate(1deg); }
+  }
+  .env-part > span { position: absolute; display: block; }
+  .p-back  { z-index: 1; }
+  .p-front { z-index: 3; }
+  .p-seal  { z-index: 5; }
+  .p-flap  { z-index: 4; perspective: 700px; transition: z-index 0s linear 0.35s, opacity 0.6s ease, transform 0.8s ease; }
+  .p-back, .p-front, .p-seal { transition: opacity 0.6s ease, transform 0.8s ease; }
+  .env-back {
+    inset: 0; border-radius: 16px;
+    background: color-mix(in srgb, var(--accent) 62%, var(--cream));
+    box-shadow: 0 18px 32px rgba(43,33,48,0.16);
+  }
+  .env-front {
+    inset: 0; border-radius: 16px;
+    background: linear-gradient(170deg, color-mix(in srgb, var(--accent) 10%, #fff), color-mix(in srgb, var(--accent) 22%, #fff));
+    clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-flap {
+    left: 0; right: 0; top: 0; height: 46%;
+    transform-origin: top center;
+    background: color-mix(in srgb, var(--accent) 72%, var(--cream));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 16px 16px 0 0;
+    transition: transform 0.65s cubic-bezier(.4,.1,.3,1) 0.12s;
+  }
+  .env-seal {
+    left: 50%; top: 46%; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent2) 70%, #fff), var(--accent2) 70%);
+    box-shadow: 0 4px 10px rgba(43,33,48,0.25), inset 0 0 0 3px rgba(255,255,255,0.28);
+    transition: transform 0.35s ease, opacity 0.3s ease;
+  }
+  .env-seal::after { content: "\2665"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; }
+  @media (hover: hover) { .env-btn:not(:disabled):hover ~ .p-flap .env-flap { transform: rotateX(14deg); } }
+  .env-stage.open .env-seal { transform: scale(1.6); opacity: 0; }
+  .env-stage.open .env-flap { transform: rotateX(180deg); }
+  .env-stage.open .p-flap { z-index: 1; }
+  .env-stage.out .env-part { opacity: 0; transform: translateY(28px); }
+  .env-stage.done .env-part, .env-stage.done .env-btn, .env-stage.done .env-hint { display: none; }
+  .env-hint { position: absolute; top: 166px; left: 0; right: 0; margin: 0; font-size: 0.85rem; color: rgba(43,33,48,0.55); text-align: center; transition: opacity 0.3s ease; }
+  .env-stage.out .env-hint { opacity: 0; }
+  /* ========== NOTE (the card IS the letter inside the envelope) ========== */
+  .note {
+    position: absolute; top: 0; left: 0; width: 100%; z-index: 2; box-sizing: border-box;
+    background: var(--cream); color: var(--ink);
+    text-align: left; padding: 30px 26px 24px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(43,33,48,0.16);
+    visibility: hidden;
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1)) rotate(-1deg);
+    clip-path: inset(0 0 var(--cb, 0px) 0 round 12px);
+  }
+  .env-stage.open .note { visibility: visible; transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 60px)) scale(var(--s, 1)) rotate(-1deg); transition: transform 0.9s cubic-bezier(.25,.9,.3,1.05) 0.45s; }
+  .env-stage.out .note {
+    transform: translate(0, 0) scale(1) rotate(-1deg);
+    clip-path: inset(-24px -40px -60px -40px round 20px);
+    transition: transform 1.1s cubic-bezier(.2,.8,.2,1), clip-path 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  .env-stage.done .note { position: relative; clip-path: none; transition: none; }
+  .note.revealed { animation: noteFloat 5s ease-in-out infinite; will-change: transform; }
   @keyframes noteFloat {
     0%, 100% { transform: rotate(-1deg) translateY(0); }
     50%      { transform: rotate(-0.4deg) translateY(-6px); }
   }
   .tape { position: absolute; top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 90px; height: 30px; border-radius: 4px; background: rgba(255,182,39,0.5); border: 1px solid rgba(255,182,39,0.6); }
   .note p { margin: 0 0 12px; line-height: 1.6; font-size: 1rem; }
-  .note .signoff { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--accent2); text-align: center; margin-top: 16px; }
+  .note .signoff { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--accent2-text); text-align: center; margin-top: 16px; }
   /* ========== MINI MUSIC PLAYER ========== */
   .mini-player {
     display: flex; align-items: center; gap: 14px;
@@ -357,6 +423,8 @@
   @media (prefers-reduced-motion: reduce) {
     .blob, .drift-key, .medal, .note.revealed, .key { animation: none !important; }
     .vinyl { animation-duration: 6s; }
+    .env-part { animation: none !important; }
+    .env-stage *, .env-stage { transition-duration: 0.01s !important; transition-delay: 0s !important; }
   }
   .confetti-piece { position: fixed; top: -20px; z-index: 10; pointer-events: none; border-radius: 3px; animation: confettiFall linear forwards; }
   @keyframes confettiFall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
@@ -384,7 +452,7 @@
   .action-btn:disabled { opacity: 0.7; cursor: default; transform: none; box-shadow: none; }
   .action-feedback {
     font-size: 0.78rem;
-    color: var(--accent2);
+    color: var(--accent2-text);
     opacity: 0;
     transition: opacity 0.3s ease;
     height: 1em;
@@ -408,7 +476,7 @@
   }
   .export-eyebrow {
     font-family: 'Fredoka', sans-serif; font-weight: 600;
-    letter-spacing: 0.14em; font-size: 26px; color: var(--accent2);
+    letter-spacing: 0.14em; font-size: 26px; color: var(--accent2-text);
     margin: 0 0 12px;
   }
   .export-title {
@@ -425,7 +493,6 @@
   .export-medal-inner {
     width: 200px; height: 200px; border-radius: 50%; background: var(--accent2);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: inset 0 6px 14px rgba(0,0,0,0.2);
   }
   .export-medal-inner span { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 92px; color: #fff; }
   .export-ribbon { position: absolute; top: 231px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: -1; }
@@ -435,9 +502,10 @@
   .export-flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin: 130px auto 36px; }
   .export-flag { width: 22px; height: 22px; border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); }
   .export-message { font-size: 30px; line-height: 1.6; max-width: 780px; margin: 0 0 20px; }
-  .export-signoff { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 36px; color: var(--accent2); margin-top: 6px; }
+  .export-signoff { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 36px; color: var(--accent2-large); margin-top: 6px; }
   /* ========== KEYBOARD FOCUS ========== */
   .key:focus-visible,
+  .env-btn:focus-visible,
   .vinyl-wrap:focus-visible,
   .progress-bar:focus-visible {
     outline: 2px solid var(--accent);
@@ -495,14 +563,21 @@
           </div>
         </div>
         <div class="flags" id="flags"></div>
-        <button class="pull-btn" id="pullBtn">Click for wishes and hopes 🎊</button>
-        <div class="note" id="note">
-          <div class="tape"></div>
-          <p id="txtGreeting"></p>
-          <p id="txtBody1"></p>
-          <p id="txtBody2"></p>
-          <p id="txtClosing"></p>
-          <p class="signoff" id="txtSignoff"></p>
+        <div class="env-stage" id="envStage">
+          <button class="env-btn" id="pullBtn" aria-label="Open the envelope to read your birthday wishes"></button>
+          <div class="env-part p-back"><span class="env-back"></span></div>
+          <div class="note" id="note" aria-live="polite">
+            <div class="tape"></div>
+            <p id="txtGreeting"></p>
+            <p id="txtBody1"></p>
+            <p id="txtBody2"></p>
+            <p id="txtClosing"></p>
+            <p class="signoff" id="txtSignoff"></p>
+          </div>
+          <div class="env-part p-front"><span class="env-front"></span></div>
+          <div class="env-part p-flap"><span class="env-flap"></span></div>
+          <div class="env-part p-seal"><span class="env-seal"></span></div>
+          <p class="env-hint" id="envHint">Tap the envelope for your wishes 💌</p>
         </div>
         <div class="mini-player" id="miniPlayer">
           <div class="vinyl-wrap" id="vinylWrap" role="button" tabindex="0" aria-label="Putar atau jeda musik">
@@ -628,10 +703,30 @@ function getOrdinalSuffix(n) {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
+// Warna aksen yang cukup kontras untuk teks kecil: campur ke warna ink sampai rasio >= target
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function relLum(rgb) {
+  const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function contrastRatio(a, b) {
+  const la = relLum(a), lb = relLum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function readableAccent(accentHex, bgHex, inkHex, target) {
+  const a = hexToRgb(accentHex), bg = hexToRgb(bgHex), ink = hexToRgb(inkHex || '#2B2130');
+  for (let t = 0; t <= 1.0001; t += 0.04) {
+    const c = a.map((v, i) => Math.round(v + (ink[i] - v) * t));
+    if (contrastRatio(c, bg) >= (target || 4.5)) return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  return inkHex || '#2B2130';
+}
 function applyTheme(theme) {
   const r = document.documentElement.style;
   r.setProperty('--accent', theme.accent);
   r.setProperty('--accent2', theme.accent2);
+  r.setProperty('--accent2-text', readableAccent(theme.accent2, theme.bgDeep));
+  r.setProperty('--accent2-large', readableAccent(theme.accent2, theme.bgDeep, null, 3));
   r.setProperty('--bg', theme.bg);
   r.setProperty('--bg-deep', theme.bgDeep);
   r.setProperty('--metal', theme.metal);
@@ -814,7 +909,7 @@ function applyCard(name, age) {
   const flagsContainer = document.getElementById('flags');
   flagsContainer.innerHTML = '';
   const flagCount = Math.min(userAge, 50);
-  const flagColors = [currentTheme.accent, currentTheme.accent2, currentTheme.bg];
+  const flagColors = [currentTheme.accent, currentTheme.accent2, currentTheme.metal];
   for (let i = 0; i < flagCount; i++) {
     const flag = document.createElement('div');
     flag.className = 'flag';
@@ -840,9 +935,7 @@ function applyCard(name, age) {
   opened = false;
   pulled = false;
   doorFrame.classList.remove('open');
-  document.getElementById('note').classList.remove('revealed');
-  pullBtn.disabled = false;
-  pullBtn.textContent = 'Click for wishes and hopes 🎊';
+  resetEnvelope();
   bgMusic.pause();
   bgMusic.currentTime = 0;
   updatePlayerUI();
@@ -879,6 +972,44 @@ keyBtn.addEventListener('keydown', (e) => {
 // ============================================
 // PULL BUTTON → NOTE
 // ============================================
+const envStage = document.getElementById('envStage');
+const noteEl = document.getElementById('note');
+const envParts = () => envStage.querySelectorAll('.env-part');
+let envTimers = [];
+function resetEnvelope() {
+  envTimers.forEach(clearTimeout); envTimers = [];
+  envStage.classList.remove('open', 'out', 'done');
+  envStage.style.minHeight = '';
+  noteEl.classList.remove('revealed');
+  noteEl.style.removeProperty('--tx'); noteEl.style.removeProperty('--ty');
+  noteEl.style.removeProperty('--s'); noteEl.style.removeProperty('--cb');
+  envParts().forEach(el => { el.style.animation = ''; el.style.transform = ''; el.style.transition = ''; });
+  pullBtn.disabled = false;
+  document.getElementById('envHint').textContent = 'Tap the envelope for your wishes 💌';
+}
+// Place the real note (scaled down + clipped) exactly where the letter sits inside the envelope.
+function placeNoteInEnvelope() {
+  const W = envStage.clientWidth, H = noteEl.offsetHeight;
+  const LW = 208, LH = 126, LX = (W - LW) / 2, LY = 12;
+  const sc = LW / W, cx = W / 2, cy = H / 2;
+  noteEl.style.setProperty('--s', sc);
+  noteEl.style.setProperty('--tx', (LX - (1 - sc) * cx) + 'px');
+  noteEl.style.setProperty('--ty', (LY - (1 - sc) * cy) + 'px');
+  noteEl.style.setProperty('--cb', Math.max(0, H - LH / sc) + 'px');
+  return H;
+}
+// Freeze the idle bob smoothly instead of snapping it off.
+function settleBob() {
+  envParts().forEach(el => {
+    const m = getComputedStyle(el).transform;
+    el.style.animation = 'none';
+    el.style.transform = m === 'none' ? '' : m;
+    void el.offsetWidth;
+    el.style.transition = 'transform 0.4s ease';
+    el.style.transform = 'none';
+  });
+  envTimers.push(setTimeout(() => envParts().forEach(el => { el.style.transform = ''; el.style.transition = ''; }), 450));
+}
 pullBtn.addEventListener('click', () => {
   if (pulled) return;
   pulled = true;
@@ -887,10 +1018,22 @@ pullBtn.addEventListener('click', () => {
   flags.forEach((f, idx) => {
     setTimeout(() => { f.style.background = f.dataset.color; f.classList.add('lit'); }, idx * 45);
   });
-  burstConfetti(140);
   pullBtn.disabled = true;
-  pullBtn.textContent = 'Your wishes are sent to the sky ☁️';
-  setTimeout(() => { document.getElementById('note').classList.add('revealed'); }, 700);
+  const noteH = placeNoteInEnvelope();
+  document.getElementById('envHint').textContent = 'Your wishes are sent to the sky ☁️';
+  void noteEl.offsetWidth;
+  settleBob();
+  envStage.classList.add('open');                       // flap opens, letter slides up
+  envTimers.push(setTimeout(() => burstConfetti(140), 1000));
+  envTimers.push(setTimeout(() => {                     // letter grows into the card, envelope drops away
+    envStage.style.minHeight = noteH + 'px';
+    envStage.classList.add('out');
+  }, 1250));
+  envTimers.push(setTimeout(() => {                     // hand over to normal layout
+    envStage.classList.add('done');
+    envStage.style.minHeight = '';
+    noteEl.classList.add('revealed');
+  }, 2400));
 });
 // ============================================
 // DOWNLOAD CARD AS IMAGE
