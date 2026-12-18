@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Birthday Card Generator</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23FFB627%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.78%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2216.5%22%20r%3D%229.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M23.5%2023.5%2041%2041M33.5%2033.5l5-5M38.5%2038.5l4-4%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23FFB627%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.78%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%2890%2024%2024%29%22%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2216.5%22%20r%3D%229.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M23.5%2023.5%2041%2041M33.5%2033.5l5-5M38.5%2038.5l4-4%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -634,7 +634,7 @@
         <div class="ex-stamp" id="exStamp">
           <div class="ex-stamp-in">
             <div class="ex-stamp-frame"></div>
-            <div class="ex-stamp-key"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="#FFFFFF" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/></svg></div>
+            <div class="ex-stamp-key"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(90 24 24)"><circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="#FFFFFF" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/></g></svg></div>
             <div class="ex-stamp-num" id="exStampNum"></div>
           </div>
         </div>
@@ -763,11 +763,11 @@ THEMES.forEach(t => {
   themePreview.appendChild(dot);
 });
 // ============================================
-// ICONS (own design; every key keeps the same direction: ring top-left, tip pointing to the bottom-right)
+// ICONS (own design; every key keeps the same direction: ring on the right, tip pointing left (toward the keyhole))
 // ============================================
 const ICON_PATHS = {
-  key:   '<circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="currentColor" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/>',
-  ring:  '<circle cx="15" cy="15" r="8.5"/><circle cx="15" cy="15" r="2.6"/><path d="M21.5 21.5 42 42M31.5 31.5l5.5-5.5M37 37l4.5-4.5"/>',
+  key:   '<g transform="rotate(90 24 24)"><circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="currentColor" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/></g>',
+  ring:  '<g transform="rotate(90 24 24)"><circle cx="15" cy="15" r="8.5"/><circle cx="15" cy="15" r="2.6"/><path d="M21.5 21.5 42 42M31.5 31.5l5.5-5.5M37 37l4.5-4.5"/></g>',
   check: '<circle cx="24" cy="24" r="19" fill="currentColor" stroke="none"/><path d="M15 25l6.5 6.5L33.5 18" stroke="#fff" stroke-width="4.5"/>'
 };
 function icon(name, style) {
