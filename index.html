@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🎂 Birthday Card Generator</title>
+<title>Birthday Card Generator</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23FFB627%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.78%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2216.5%22%20r%3D%229.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M23.5%2023.5%2041%2041M33.5%2033.5l5-5M38.5%2038.5l4-4%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -63,9 +64,12 @@
     0%   { transform: translate3d(0, 0, 0) scale(1); }
     100% { transform: translate3d(30px, -24px, 0) scale(1.08); }
   }
+  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; flex: none; }
   .drift-key {
     position: fixed;
     font-size: 20px;
+    color: var(--accent2);
+    line-height: 0;
     opacity: 0.25;
     will-change: transform;
     animation: drift linear infinite;
@@ -458,6 +462,7 @@
     height: 1em;
   }
   .action-feedback.show { opacity: 1; }
+  .action-feedback .ico { width: 1.15em; height: 1.15em; margin-right: 6px; vertical-align: -0.22em; }
   /* ========== EXPORT CARD: a postcard (hidden, fixed 1080x1350 — only used for the downloaded photo) ========== */
   /* Off-screen (not display:none) so html2canvas can render it. Fixed pixel size => identical result on phone & desktop. */
   /* NOTE: no color-mix(), clip-path or inset shadows in here — html2canvas cannot render them. */
@@ -491,7 +496,8 @@
   .ex-perf { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #FFFCF3; }
   .ex-stamp-in { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; background: var(--accent2); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .ex-stamp-frame { position: absolute; left: 8px; top: 8px; right: 8px; bottom: 8px; border: 2px solid rgba(255,255,255,0.65); }
-  .ex-stamp-key { font-size: 30px; line-height: 1; }
+  .ex-stamp-key { height: 38px; line-height: 0; }
+  .ex-stamp-key svg { width: 38px; height: 38px; }
   .ex-stamp-num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 96px; line-height: 1; margin-top: 8px; }
   .ex-to { display: flex; align-items: baseline; gap: 18px; border-bottom: 3px solid rgba(43,33,48,0.22); padding-bottom: 2px; }
   .ex-to-label { flex: none; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(43,33,48,0.55); }
@@ -521,7 +527,7 @@
     <!-- SCENE INPUT -->
     <div id="scene-input">
       <div class="input-card">
-        <h2>🎂 Birthday Card</h2>
+        <h2><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent2);margin-right:4px"><rect x="7" y="25" width="34" height="16" rx="5"/><path d="M7 32c4.25 4 8.5-4 13 0s8.75 4 13 0 5.5 2.2 8 0M17 25v-6M24 25v-8M31 25v-6"/><path d="M17 15.5c-1.5-2 0-3.8 0-3.8s1.5 1.8 0 3.8zM24 13.5c-1.5-2 0-3.8 0-3.8s1.5 1.8 0 3.8zM31 15.5c-1.5-2 0-3.8 0-3.8s1.5 1.8 0 3.8z" fill="currentColor" stroke-width="2"/></svg> Birthday Card</h2>
         <p>Create a birthday card for someone special</p>
         <div class="input-group">
           <label for="inputName">NAME</label>
@@ -531,7 +537,7 @@
           <label for="inputAge">AGE</label>
           <input type="number" id="inputAge" placeholder="e.g. 1" min="1" max="150" />
         </div>
-        <button class="create-btn" id="createBtn">Create Birthday Card ✨</button>
+        <button class="create-btn" id="createBtn">Create Birthday Card</button>
         <div class="theme-preview" id="themePreview"></div>
       </div>
     </div>
@@ -545,7 +551,7 @@
         <div class="keyhole"></div>
         <div class="key" id="keyBtn" role="button" tabindex="0" aria-label="Klik atau tekan Enter untuk membuka pintu dengan kunci"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="var(--metal)" stroke-width="7"/><rect x="16" y="28" width="6" height="30" fill="var(--metal)"/><rect x="16" y="46" width="14" height="6" fill="var(--metal)"/><rect x="16" y="54" width="10" height="5" fill="var(--metal)"/></svg></div>
       </div>
-      <p class="hint">Click the key to unlock ✨</p>
+      <p class="hint">Click the key to unlock</p>
     </div>
     <!-- SCENE BADGE -->
     <div id="scene-badge">
@@ -574,7 +580,7 @@
           <div class="env-part p-front"><span class="env-front"></span></div>
           <div class="env-part p-flap"><span class="env-flap"></span></div>
           <div class="env-part p-seal"><span class="env-seal"></span></div>
-          <p class="env-hint" id="envHint">Tap the envelope for your wishes 💌</p>
+          <p class="env-hint" id="envHint">Tap the envelope for your wishes</p>
         </div>
         <div class="mini-player" id="miniPlayer">
           <div class="vinyl-wrap" id="vinylWrap" role="button" tabindex="0" aria-label="Putar atau jeda musik">
@@ -611,7 +617,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span id="downloadBtnLabel">Save as photo</span>
           </button>
-          <span class="action-feedback" id="downloadFeedback">Success! Check your file ✅</span>
+          <span class="action-feedback" id="downloadFeedback"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="currentColor" stroke="none"/><path d="M15 25l6.5 6.5L33.5 18" stroke="#fff" stroke-width="4.5"/></svg>Success! Check your file</span>
         </div>
       </div>
     </div>
@@ -628,7 +634,7 @@
         <div class="ex-stamp" id="exStamp">
           <div class="ex-stamp-in">
             <div class="ex-stamp-frame"></div>
-            <div class="ex-stamp-key">&#128273;</div>
+            <div class="ex-stamp-key"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="#FFFFFF" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/></svg></div>
             <div class="ex-stamp-num" id="exStampNum"></div>
           </div>
         </div>
@@ -669,27 +675,27 @@ const PLAYLIST = [
 // ============================================
 const MESSAGES = [
   { // 1 — hangat & doa
-    greeting: '{name}, 생일 축하해! 🎉',
+    greeting: '{name}, 생일 축하해!',
     body1: 'Wishing you abundant health, endless opportunities, and may your plans and dreams unfold smoothly. May your heart and mind always be at peace and full of gratitude, no matter what happens.',
     body2: 'Turning {age} is a beautiful milestone — may you embrace it with confidence, surrounded by people who love you, and always remain the warm, wonderful person we know.',
     closing: 'I hope every day is filled with amazing things for you!',
-    signoff: 'Happy birthday, {name}! 🎂💛',
+    signoff: 'Happy birthday, {name}!',
     short: 'Wishing you so much love, laughter, and good fortune on your special day.'
   },
   { // 2 — ceria & playful
-    greeting: 'HAPPY BIRTHDAY! 🥳',
+    greeting: 'HAPPY BIRTHDAY!',
     body1: 'Another lap around the sun, and you make it look good! Today is all yours: eat the cake, take the photos, and let people spoil you a little. You have more than earned it.',
     body2: '{age} looks great on you. May this year bring more laughter than worries, more spontaneous plans than quiet weekends, and plenty of reasons to say "best day ever."',
     closing: 'Go make this year one worth celebrating!',
-    signoff: 'Cheers to you, {name}! 🍰✨',
+    signoff: 'Cheers to you, {name}!',
     short: 'Another year, another reason to celebrate you. Make it a big one!'
   },
   { // 3 — tulus & reflektif
-    greeting: 'Happy birthday, {name}! ✨',
+    greeting: 'Happy birthday, {name}!',
     body1: 'Thank you for being the kind of person who makes the people around you feel a little lighter. Today is a good day to pause and see how far you have come.',
     body2: 'At {age}, may you keep growing at your own pace, keep the dreams that matter, and be as gentle with yourself as you are with everyone else. Good things are on their way to you.',
     closing: 'May this year hold more good days than you can count.',
-    signoff: 'Warmest wishes to you, {name} 🌷',
+    signoff: 'Warmest wishes to you, {name}',
     short: 'May this new year of your life be gentle, bright, and full of good things.'
   }
 ];
@@ -757,14 +763,34 @@ THEMES.forEach(t => {
   themePreview.appendChild(dot);
 });
 // ============================================
+// ICONS (own design; every key keeps the same direction: ring top-left, tip pointing to the bottom-right)
+// ============================================
+const ICON_PATHS = {
+  key:   '<circle cx="16.5" cy="16.5" r="9.5"/><circle cx="14" cy="14" r="1.6" fill="currentColor" stroke="none"/><path d="M23.5 23.5 41 41M33.5 33.5l5-5M38.5 38.5l4-4"/>',
+  ring:  '<circle cx="15" cy="15" r="8.5"/><circle cx="15" cy="15" r="2.6"/><path d="M21.5 21.5 42 42M31.5 31.5l5.5-5.5M37 37l4.5-4.5"/>',
+  check: '<circle cx="24" cy="24" r="19" fill="currentColor" stroke="none"/><path d="M15 25l6.5 6.5L33.5 18" stroke="#fff" stroke-width="4.5"/>'
+};
+function icon(name, style) {
+  const t = document.createElement('template');
+  t.innerHTML = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON_PATHS[name] + '</svg>';
+  const el = t.content.firstChild;
+  if (style) el.setAttribute('style', style);
+  return el;
+}
+function setFeedback(ok, text) {
+  downloadFeedback.textContent = '';
+  if (ok) downloadFeedback.appendChild(icon('check'));
+  downloadFeedback.append(text);
+}
+// ============================================
 // DRIFTING ELEMENTS
 // ============================================
 const driftContainer = document.getElementById('driftKeys');
-const driftEmojis = ['🔑','🗝️'];
+const driftKinds = ['key', 'ring'];
 for (let i = 0; i < 15; i++) {
   const k = document.createElement('div');
   k.className = 'drift-key';
-  k.textContent = driftEmojis[Math.floor(Math.random() * driftEmojis.length)];
+  k.appendChild(icon(driftKinds[Math.floor(Math.random() * driftKinds.length)], 'width:1em;height:1em'));
   k.style.left = (Math.random() * 100) + 'vw';
   k.style.top = (Math.random() * 100) + 'vh';
   k.style.animationDuration = (8 + Math.random() * 10) + 's';
@@ -954,13 +980,13 @@ function applyCard(name, age) {
   dots.forEach((d, i) => d.classList.toggle('active', THEMES[i] === currentTheme));
   setupMusic();
   // Fill dynamic text
-  document.title = userName + ' — Birthday Card 🎂';
+  document.title = userName + ' — Birthday Card';
   document.getElementById('txtEyebrow').textContent = 'HAPPY ' + getOrdinalSuffix(userAge).toUpperCase() + ' BIRTHDAY';
   const hl = document.getElementById('txtHeadline');
   hl.textContent = '';
   const em = document.createElement('em'); em.textContent = 'key';
-  hl.append(userName + ' has the', document.createElement('br'), em, ' now 🔑');
-  document.getElementById('txtBadgeTitle').textContent = 'For ' + userName + ' 💛';
+  hl.append(userName + ' has the', document.createElement('br'), em, ' now ', icon('key', 'color:var(--accent);width:0.95em;height:0.95em;margin-left:2px'));
+  document.getElementById('txtBadgeTitle').textContent = 'For ' + userName;
   document.getElementById('txtMedalNum').textContent = userAge;
   const msg = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
   document.getElementById('txtGreeting').textContent = fillMsg(msg.greeting, userName, userAge);
@@ -1035,7 +1061,7 @@ function resetEnvelope() {
   noteEl.style.removeProperty('--s'); noteEl.style.removeProperty('--cb');
   envParts().forEach(el => { el.style.animation = ''; el.style.transform = ''; el.style.transition = ''; });
   pullBtn.disabled = false;
-  document.getElementById('envHint').textContent = 'Tap the envelope for your wishes 💌';
+  document.getElementById('envHint').textContent = 'Tap the envelope for your wishes';
 }
 // Place the real note (scaled down + clipped) exactly where the letter sits inside the envelope.
 function placeNoteInEnvelope() {
@@ -1070,7 +1096,7 @@ pullBtn.addEventListener('click', () => {
   });
   pullBtn.disabled = true;
   const noteH = placeNoteInEnvelope();
-  document.getElementById('envHint').textContent = 'Your wishes are sent to the sky ☁️';
+  document.getElementById('envHint').textContent = 'Your wishes are sent to the sky';
   void noteEl.offsetWidth;
   settleBob();
   envStage.classList.add('open');                       // flap opens, letter slides up
@@ -1093,7 +1119,7 @@ const downloadBtnLabel = document.getElementById('downloadBtnLabel');
 const downloadFeedback = document.getElementById('downloadFeedback');
 downloadBtn.addEventListener('click', async () => {
   if (typeof html2canvas === 'undefined') {
-    downloadFeedback.textContent = 'Failed to load image — check your connection.';
+    setFeedback(false, 'Failed to load image — check your connection.');
     downloadFeedback.classList.add('show');
     return;
   }
@@ -1118,11 +1144,12 @@ downloadBtn.addEventListener('click', async () => {
     link.download = 'birthday-postcard-' + (safeName || 'card') + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
+    setFeedback(true, 'Success! Check your file');
     downloadFeedback.classList.add('show');
     clearTimeout(downloadBtn._feedbackTimer);
     downloadBtn._feedbackTimer = setTimeout(() => downloadFeedback.classList.remove('show'), 3000);
   } catch (err) {
-    downloadFeedback.textContent = 'Failed. Try Again.';
+    setFeedback(false, 'Failed. Try Again.');
     downloadFeedback.classList.add('show');
   } finally {
     downloadBtn.disabled = false;
