@@ -92,13 +92,13 @@ Semua lagu berasal dari Pixabay dan dipakai di bawah [Pixabay Content License](h
 
 | File | Judul | Musisi | Sumber | Sertifikat lisensi |
 |---|---|---|---|---|
-| `birthday-1.mp3` | Happy Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #592177](https://pixabay.com/music/instrumental-happy-birthday-592177/) | [berkas](docs/licenses/birthday-1-592177.txt) |
-| `birthday-2.mp3` | Happy Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #586350](https://pixabay.com/music/happy-childrens-tunes-happy-birthday-586350/) | [berkas](docs/licenses/birthday-2-586350.txt) |
-| `birthday-3.mp3` | Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #584568](https://pixabay.com/music/instrumental-birthday-584568/) | [berkas](docs/licenses/birthday-3-584568.txt) |
-| `birthday-4.mp3` | Birthday | [Atlas Audio](https://pixabay.com/users/atlasaudio-54514918/) | [Pixabay #606219](https://pixabay.com/music/orchestral-birthday-606219/) | [berkas](docs/licenses/birthday-4-606219.txt) |
-| `birthday-5.mp3` | Happy Birthday | [Andriih](https://pixabay.com/users/andriih-56549121/) | [Pixabay #575820](https://pixabay.com/music/traditional-jazz-happy-birthday-575820/) | [berkas](docs/licenses/birthday-5-575820.txt) |
+| `birthday-1.mp3` | Happy Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #592177](https://pixabay.com/music/instrumental-happy-birthday-592177/) | [berkas](licenses/birthday-1-592177.txt) |
+| `birthday-2.mp3` | Happy Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #586350](https://pixabay.com/music/happy-childrens-tunes-happy-birthday-586350/) | [berkas](licenses/birthday-2-586350.txt) |
+| `birthday-3.mp3` | Birthday | [Sub Clair](https://pixabay.com/users/sub_clair-55456531/) | [Pixabay #584568](https://pixabay.com/music/instrumental-birthday-584568/) | [berkas](licenses/birthday-3-584568.txt) |
+| `birthday-4.mp3` | Birthday | [Atlas Audio](https://pixabay.com/users/atlasaudio-54514918/) | [Pixabay #606219](https://pixabay.com/music/orchestral-birthday-606219/) | [berkas](licenses/birthday-4-606219.txt) |
+| `birthday-5.mp3` | Happy Birthday | [Andriih](https://pixabay.com/users/andriih-56549121/) | [Pixabay #575820](https://pixabay.com/music/traditional-jazz-happy-birthday-575820/) | [berkas](licenses/birthday-5-575820.txt) |
 
-Folder `docs/licenses/` berisi sertifikat lisensi (License Certificate) yang diterbitkan Pixabay saat setiap lagu diunduh, sebagai bukti sumber dan tanggal unduhan (18 Desember 2026).
+Folder [`licenses/`](licenses/) berisi sertifikat lisensi (License Certificate) yang diterbitkan Pixabay saat setiap lagu diunduh, sebagai bukti sumber dan tanggal unduhan (18 Desember 2026).
 
 Satu lagu dipilih acak setiap kartu dibuat dan diputar dari detik 0 setelah pintu dibuka.
 
@@ -138,7 +138,8 @@ birthday-gift/
 ├── birthday-3.mp3    # lagu (Sub Clair)
 ├── birthday-4.mp3    # lagu (Atlas Audio)
 ├── birthday-5.mp3    # lagu (Andriih)
-├── docs/             # gambar README dan sertifikat lisensi musik (docs/licenses/)
+├── docs/             # gambar untuk README
+├── licenses/         # sertifikat lisensi Pixabay untuk tiap lagu
 ├── LICENSE
 └── README.md
 ```
