@@ -6,7 +6,7 @@
 <title>🎂 Birthday Card Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --accent: #FFB627;
@@ -458,51 +458,61 @@
     height: 1em;
   }
   .action-feedback.show { opacity: 1; }
-  /* ========== EXPORT CARD (hidden, fixed-size — used only for the downloaded image) ========== */
-  /* Kept off-screen (not display:none) so html2canvas can still render it, */
-  /* and given fixed 1080x1080 px so the downloaded photo looks the same */
-  /* whether it's generated on a phone or a desktop browser.              */
+  /* ========== EXPORT CARD: a postcard (hidden, fixed 1080x1350 — only used for the downloaded photo) ========== */
+  /* Off-screen (not display:none) so html2canvas can render it. Fixed pixel size => identical result on phone & desktop. */
+  /* NOTE: no color-mix(), clip-path or inset shadows in here — html2canvas cannot render them. */
   .export-card {
-    position: fixed;
-    top: 0; left: -99999px;
-    width: 1080px; height: 1080px;
+    position: fixed; top: 0; left: -99999px;
+    width: 1080px; height: 1350px; overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,0.65), rgba(255,255,255,0) 42%),
+      linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
+    color: var(--ink); font-family: 'Karla', sans-serif;
+  }
+  .ex-bunting { position: absolute; top: 0; left: 0; width: 1080px; height: 76px; }
+  .ex-string { position: absolute; top: 18px; left: 24px; right: 24px; height: 3px; border-radius: 2px; background: rgba(43,33,48,0.35); }
+  .ex-flag { position: absolute; top: 20px; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 42px solid #ccc; }
+  .ex-paper {
+    position: absolute; left: 60px; top: 66px; width: 960px; height: 1218px; box-sizing: border-box;
+    padding: 22px; border-radius: 10px; background-color: var(--accent); background-size: 56px 56px;
+    transform: rotate(-1.2deg); box-shadow: 0 26px 50px rgba(43,33,48,0.22);
+  }
+  .ex-inner {
+    position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden;
+    padding: 42px 46px 34px; border-radius: 4px; background: #FFFCF3;
+    display: flex; flex-direction: column;
+  }
+  .ex-head { position: relative; height: 252px; flex: none; }
+  .ex-label { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.32em; color: var(--accent2-text); }
+  .ex-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 66px; line-height: 1.06; margin: 18px 0 0; color: var(--ink); }
+  .ex-title span { display: block; }
+  .ex-title .ex-hl { color: var(--accent2-large); }
+  .ex-stamp { position: absolute; right: 0; top: 0; width: 190px; height: 236px; background: #fff; box-shadow: 0 4px 10px rgba(43,33,48,0.16); }
+  .ex-perf { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #FFFCF3; }
+  .ex-stamp-in { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; background: var(--accent2); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ex-stamp-frame { position: absolute; left: 8px; top: 8px; right: 8px; bottom: 8px; border: 2px solid rgba(255,255,255,0.65); }
+  .ex-stamp-key { font-size: 30px; line-height: 1; }
+  .ex-stamp-num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 86px; line-height: 1; margin-top: 4px; }
+  .ex-stamp-cap { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.22em; margin-top: 8px; }
+  .ex-cancel { position: absolute; right: 318px; top: 84px; width: 190px; height: 96px; transform: rotate(-14deg); transform-origin: right center; opacity: 0.45; }
+  .ex-cancel i { display: block; position: absolute; left: 0; right: 0; height: 5px; border-radius: 3px; background: var(--accent2-text); }
+  .ex-postmark {
+    position: absolute; right: 150px; top: 66px; width: 180px; height: 180px; box-sizing: border-box;
+    border: 5px solid var(--accent2-text); border-radius: 50%; opacity: 0.62; transform: rotate(-14deg);
+    color: var(--accent2-text); font-family: 'Fredoka', sans-serif; text-align: center;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 90px 100px;
-    background: linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
-    color: var(--ink);
-    font-family: 'Karla', sans-serif;
-    text-align: center;
-    overflow: hidden;
   }
-  .export-eyebrow {
-    font-family: 'Fredoka', sans-serif; font-weight: 600;
-    letter-spacing: 0.14em; font-size: 26px; color: var(--accent2-text);
-    margin: 0 0 12px;
-  }
-  .export-title {
-    font-family: 'Fredoka', sans-serif; font-weight: 700;
-    font-size: 54px; line-height: 1.15; margin: 0 0 44px; color: var(--ink);
-  }
-  .export-medal {
-    position: relative; width: 260px; height: 260px;
-    border-radius: 48% 52% 54% 46% / 52% 48% 52% 48%;
-    background: radial-gradient(circle at 35% 30%, var(--metal-light), var(--metal) 65%, #B9822F 100%);
-    box-shadow: 0 18px 36px rgba(43,33,48,0.25), inset 0 0 0 8px rgba(255,255,255,0.3);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .export-medal-inner {
-    width: 200px; height: 200px; border-radius: 50%; background: var(--accent2);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .export-medal-inner span { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 92px; color: #fff; }
-  .export-ribbon { position: absolute; top: 231px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: -1; }
-  .export-ribbon-tail { width: 40px; height: 90px; border-radius: 16px 16px 50% 50%; }
-  .export-ribbon-tail.left  { transform: rotate(-8deg); background: var(--accent); }
-  .export-ribbon-tail.right { transform: rotate(8deg); background: var(--accent2); }
-  .export-flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin: 130px auto 36px; }
-  .export-flag { width: 22px; height: 22px; border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); }
-  .export-message { font-size: 30px; line-height: 1.6; max-width: 780px; margin: 0 0 20px; }
-  .export-signoff { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 36px; color: var(--accent2-large); margin-top: 6px; }
+  .ex-pm-ring { position: absolute; left: 8px; top: 8px; right: 8px; bottom: 8px; border: 2px solid var(--accent2-text); border-radius: 50%; }
+  .ex-pm-top { font-weight: 600; font-size: 15px; letter-spacing: 0.26em; }
+  .ex-pm-day { font-weight: 700; font-size: 58px; line-height: 1.05; }
+  .ex-pm-mon { font-weight: 600; font-size: 20px; letter-spacing: 0.08em; }
+  .ex-to { display: flex; align-items: baseline; gap: 18px; border-bottom: 3px solid rgba(43,33,48,0.22); padding-bottom: 2px; }
+  .ex-to-label { flex: none; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(43,33,48,0.55); }
+  .ex-to-name { font-family: 'Caveat', cursive; font-weight: 700; font-size: 86px; line-height: 1.1; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+  .ex-date { font-family: 'Caveat', cursive; font-weight: 500; font-size: 36px; margin-top: 8px; color: rgba(43,33,48,0.6); }
+  .ex-msg { flex: 1; min-height: 0; overflow: hidden; margin-top: 22px; font-family: 'Caveat', cursive; font-weight: 500; font-size: 44px; line-height: 1.22; color: var(--ink); }
+  .ex-msg p { margin: 0 0 14px; }
+  .ex-sign { flex: none; text-align: right; margin-top: 6px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 54px; line-height: 1.1; color: var(--accent2-text); }
   /* ========== KEYBOARD FOCUS ========== */
   .key:focus-visible,
   .env-btn:focus-visible,
@@ -620,20 +630,36 @@
     </div>
   </div>
 </div>
-<!-- EXPORT CARD: not meant to be seen on page, only captured for the downloaded photo -->
+<!-- EXPORT CARD: a postcard. Not meant to be seen on page, only captured for the downloaded photo -->
 <div class="export-card" id="exportCard" aria-hidden="true">
-  <p class="export-eyebrow" id="exportEyebrow"></p>
-  <h2 class="export-title" id="exportTitle"></h2>
-  <div class="export-medal">
-    <div class="export-medal-inner"><span id="exportMedalNum"></span></div>
-    <div class="export-ribbon">
-      <div class="export-ribbon-tail left"></div>
-      <div class="export-ribbon-tail right"></div>
+  <div class="ex-bunting" id="exBunting"><div class="ex-string"></div></div>
+  <div class="ex-paper" id="exPaper">
+    <div class="ex-inner">
+      <div class="ex-head">
+        <div class="ex-label">KARTU POS</div>
+        <h2 class="ex-title"><span id="exTitle1"></span><span class="ex-hl">Birthday</span></h2>
+        <div class="ex-cancel"><i style="top:6px"></i><i style="top:30px"></i><i style="top:54px"></i><i style="top:78px"></i></div>
+        <div class="ex-stamp" id="exStamp">
+          <div class="ex-stamp-in">
+            <div class="ex-stamp-frame"></div>
+            <div class="ex-stamp-key">&#128273;</div>
+            <div class="ex-stamp-num" id="exStampNum"></div>
+            <div class="ex-stamp-cap">USIA KUNCI</div>
+          </div>
+        </div>
+        <div class="ex-postmark">
+          <div class="ex-pm-ring"></div>
+          <div class="ex-pm-top">BIRTHDAY</div>
+          <div class="ex-pm-day" id="exPmDay"></div>
+          <div class="ex-pm-mon" id="exPmMon"></div>
+        </div>
+      </div>
+      <div class="ex-to"><span class="ex-to-label">Untuk:</span><span class="ex-to-name" id="exToName"></span></div>
+      <div class="ex-date" id="exDate"></div>
+      <div class="ex-msg" id="exMsg"></div>
+      <div class="ex-sign" id="exSign"></div>
     </div>
   </div>
-  <div class="export-flags" id="exportFlags"></div>
-  <p class="export-message" id="exportMessage"></p>
-  <p class="export-signoff" id="exportSignoff"></p>
 </div>
 <audio id="bgMusic" loop preload="auto"></audio>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -882,6 +908,66 @@ const doorFrame = document.getElementById('doorFrame');
 const keyBtn = document.getElementById('keyBtn');
 const pullBtn = document.getElementById('pullBtn');
 const createBtn = document.getElementById('createBtn');
+// ============================================
+// POSTCARD (downloaded photo)
+// ============================================
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const PAPER = '#FFFCF3';
+// Tiny airmail-stripe tile (diagonal bands of accent / paper / accent2 / paper), drawn once at 2x and used as the postcard border.
+function airmailTile(c1, c2) {
+  const S = 112, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(S, S);
+  const cols = [hexToRgb(c1), hexToRgb(PAPER), hexToRgb(c2), hexToRgb(PAPER)];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const c = cols[Math.floor(((x + y) % S) / (S / 4))], i = (y * S + x) * 4;
+    img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv.toDataURL('image/png');
+}
+function perforate(stamp, w, h) {
+  stamp.querySelectorAll('.ex-perf').forEach(n => n.remove());
+  const add = (x, y) => { const d = document.createElement('i'); d.className = 'ex-perf'; d.style.left = (x - 7) + 'px'; d.style.top = (y - 7) + 'px'; stamp.appendChild(d); };
+  for (let x = 10; x < w; x += 20) { add(x, 0); add(x, h); }
+  for (let y = 10; y < h; y += 20) { add(0, y); add(w, y); }
+}
+function fillPostcard(msg, flagColors) {
+  const now = new Date();
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  set('exTitle1', 'Happy ' + getOrdinalSuffix(userAge));
+  set('exStampNum', userAge);
+  set('exPmDay', now.getDate());
+  set('exPmMon', MONTHS_ID[now.getMonth()].slice(0, 3).toUpperCase() + ' ' + now.getFullYear());
+  set('exDate', now.getDate() + ' ' + MONTHS_ID[now.getMonth()] + ' ' + now.getFullYear());
+  set('exSign', fillMsg(msg.signoff, userName, userAge));
+  const nameEl = document.getElementById('exToName');
+  nameEl.textContent = userName;
+  nameEl.style.fontSize = userName.length <= 12 ? '86px' : userName.length <= 20 ? '68px' : '54px';
+  const box = document.getElementById('exMsg');
+  box.innerHTML = '';
+  [msg.greeting, msg.body1, msg.body2, msg.closing].forEach(t => {
+    const p = document.createElement('p'); p.textContent = fillMsg(t, userName, userAge); box.appendChild(p);
+  });
+  document.getElementById('exPaper').style.backgroundImage = 'url(' + airmailTile(currentTheme.accent, currentTheme.accent2) + ')';
+  perforate(document.getElementById('exStamp'), 190, 236);
+  // bunting along the top edge
+  const bunting = document.getElementById('exBunting');
+  bunting.querySelectorAll('.ex-flag').forEach(n => n.remove());
+  const n = Math.max(6, Math.min(userAge, 16)), span = 1080 - 120;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement('i'); f.className = 'ex-flag';
+    f.style.left = (60 + (span / (n - 1)) * i - 22) + 'px';
+    f.style.borderTopColor = flagColors[i % flagColors.length];
+    bunting.appendChild(f);
+  }
+  fitPostcardText();
+}
+// Shrink the handwritten message until it fits its box (long messages / long names / font fallbacks).
+function fitPostcardText() {
+  const box = document.getElementById('exMsg');
+  let size = 44; box.style.fontSize = size + 'px';
+  while (size > 28 && box.scrollHeight > box.clientHeight + 1) { size -= 1; box.style.fontSize = size + 'px'; }
+}
 function applyCard(name, age) {
   userName = name;
   userAge = age;
@@ -916,21 +1002,8 @@ function applyCard(name, age) {
     flag.dataset.color = flagColors[i % flagColors.length];
     flagsContainer.appendChild(flag);
   }
-  // Fill the export card (separate, condensed — this is what gets downloaded)
-  document.getElementById('exportEyebrow').textContent = 'HAPPY ' + getOrdinalSuffix(userAge).toUpperCase() + ' BIRTHDAY';
-  document.getElementById('exportTitle').textContent = 'For ' + userName + ' 💛';
-  document.getElementById('exportMedalNum').textContent = userAge;
-  document.getElementById('exportMessage').textContent = fillMsg(msg.short, userName, userAge);
-  document.getElementById('exportSignoff').textContent = fillMsg(msg.signoff, userName, userAge);
-  const exportFlagsContainer = document.getElementById('exportFlags');
-  exportFlagsContainer.innerHTML = '';
-  const exportFlagCount = Math.min(userAge, 30);
-  for (let i = 0; i < exportFlagCount; i++) {
-    const flag = document.createElement('div');
-    flag.className = 'export-flag';
-    flag.style.background = flagColors[i % flagColors.length];
-    exportFlagsContainer.appendChild(flag);
-  }
+  // Fill the export postcard (separate fixed-size layout — this is what gets downloaded)
+  fillPostcard(msg, flagColors);
   // Reset states
   opened = false;
   pulled = false;
@@ -1052,17 +1125,20 @@ downloadBtn.addEventListener('click', async () => {
   downloadBtnLabel.textContent = 'Menyiapkan gambar...';
   try {
     const target = document.getElementById('exportCard');
+    // make sure the handwriting font is ready, then re-fit the text before capturing
+    try { await Promise.all([document.fonts.load('500 44px Caveat'), document.fonts.load('700 54px Caveat'), document.fonts.ready]); } catch (e) {}
+    fitPostcardText();
     const canvas = await html2canvas(target, {
       scale: 2,
       useCORS: true,
       width: 1080,
-      height: 1080,
+      height: 1350,
       windowWidth: 1080,
-      windowHeight: 1080
+      windowHeight: 1350
     });
     const link = document.createElement('a');
     const safeName = (userName || 'kartu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    link.download = 'ucapan-ulang-tahun-' + (safeName || 'kartu') + '.png';
+    link.download = 'kartu-pos-ulang-tahun-' + (safeName || 'kartu') + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
     downloadFeedback.classList.add('show');
