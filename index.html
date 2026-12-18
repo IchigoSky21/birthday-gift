@@ -849,7 +849,7 @@ function setupMusic() {
   document.getElementById('txtArtistName').textContent = chosenSong.artist;
 }
 function tryPlayMusic() {
-  bgMusic.volume = 0.3;
+  bgMusic.volume = 0.4;
   bgMusic.currentTime = chosenSong ? chosenSong.startAt : 0;
   bgMusic.play().then(() => updatePlayerUI()).catch(() => {});
 }
@@ -1093,13 +1093,13 @@ const downloadBtnLabel = document.getElementById('downloadBtnLabel');
 const downloadFeedback = document.getElementById('downloadFeedback');
 downloadBtn.addEventListener('click', async () => {
   if (typeof html2canvas === 'undefined') {
-    downloadFeedback.textContent = 'Gagal memuat alat screenshot — cek koneksi internet ya.';
+    downloadFeedback.textContent = 'Failed to load image — check your connection.';
     downloadFeedback.classList.add('show');
     return;
   }
   downloadBtn.disabled = true;
   const originalLabel = downloadBtnLabel.textContent;
-  downloadBtnLabel.textContent = 'Menyiapkan gambar...';
+  downloadBtnLabel.textContent = 'Generating image...';
   try {
     const target = document.getElementById('exportCard');
     // make sure the handwriting font is ready, then re-fit the text before capturing
@@ -1114,8 +1114,8 @@ downloadBtn.addEventListener('click', async () => {
       windowHeight: 1350
     });
     const link = document.createElement('a');
-    const safeName = (userName || 'kartu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    link.download = 'birthday-postcard-' + (safeName || 'kartu') + '.png';
+    const safeName = (userName || 'card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    link.download = 'birthday-postcard-' + (safeName || 'card') + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
     downloadFeedback.classList.add('show');
